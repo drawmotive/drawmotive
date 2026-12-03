@@ -376,3 +376,22 @@ test('binary editor inputs accept only Uint8Array bytes, not base64 text',async 
  await editor.replacePngDocument(Uint8Array.of(137,80));
  assert.deepEqual(h.calls,[{method:'replacePngDocument',args:{png:Uint8Array.of(137,80)}}]);
 });
+
+test('placement queues one frozen candidate and returns a detached preview', async t => {
+  const h = host(t), editor = await h.mount();
+  t.after(() => editor.dispose());
+  const placement = { guard: { token: { session: 'session', version: 3 }, revision: 'r1' },
+    destinationId: null, offset: { x: 10, y: 20 } };
+  h.behavior(method => method === 'previewGroupPlacement' ? {
+    valid: false, reason: 'Deeper group', targetBounds: null, bounds: [{ left: 10, top: 20, right: 40, bottom: 60 }],
+  } : null);
+  const preview = editor.previewGroupPlacement(placement);
+  placement.offset.x = 100;
+  const result = await preview;
+  assert.equal(result.valid, false);
+  assert.ok(Object.isFrozen(result.bounds[0]));
+  assert.equal(h.calls.at(-1).args.offset.x, 10);
+  await editor.commitGroupPlacement(placement);
+  assert.deepEqual(h.calls.map(call => call.method), ['previewGroupPlacement', 'commitGroupPlacement']);
+  assert.equal(h.calls.at(-1).args.offset.x, 100);
+});

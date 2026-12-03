@@ -100,6 +100,28 @@ export interface EditorSelectionSnapshot {
   readonly anchor: EditorScreenBounds | null;
 }
 /** Opaque immutable MemoryPack graph; JS never mutates the graph or remaps IDs. */
+export interface EditorGroupGuard { readonly token: EditorSelectionToken; readonly revision: string; }
+export interface EditorGroupObject {
+  readonly id: string; readonly label: string; readonly kind: EditorSelectedObject['kind'];
+  readonly parentId: string | null; readonly bounds: EditorScreenBounds;
+}
+export interface EditorGroupContext {
+  readonly guard: EditorGroupGuard; readonly eligibleCount: number; readonly createError: string | null;
+  readonly groupId: string | null; readonly parentId: string | null; readonly canMoveOut: boolean;
+  readonly moveOutDestinationId: string | null; readonly connectorCount: number;
+  readonly objects: readonly EditorGroupObject[]; readonly destinationIds: readonly (string | null)[];
+  readonly placementBounds: EditorScreenBounds | null;
+}
+export interface EditorGroupPlacement {
+  readonly guard: EditorGroupGuard; readonly destinationId: string | null;
+  /** Canvas-relative translation in CSS pixels from the current selection position. */
+  readonly offset: { readonly x: number; readonly y: number };
+}
+export interface EditorGroupPlacementPreview {
+  readonly valid: boolean; readonly reason: string | null;
+  readonly targetBounds: EditorScreenBounds | null; readonly bounds: readonly EditorScreenBounds[];
+}
+
 export interface EditorSelectionPayload { readonly version: 2; readonly data: Uint8Array; readonly png?: Uint8Array | null; }
 export interface EditorSelectionCopyOptions { png?: boolean; }
 export interface EditorClipboardCopyOptions { system?:boolean; }
@@ -136,6 +158,12 @@ export interface EditorInstance {
   getSelection(): Promise<EditorSelectionSnapshot>;
   setTool(tool: 'select' | 'arrow' | 'rectangle' | 'ellipse' | 'diamond' | 'text'): Promise<void>;
   getScene(): Promise<EditorSceneSnapshot>;
+  getGroupContext(options?: { includeObjects?: boolean }): Promise<EditorGroupContext>;
+  selectObjects(ids: readonly string[], guard: EditorGroupGuard): Promise<void>;
+  createGroup(guard: EditorGroupGuard): Promise<string>;
+  ungroup(guard: EditorGroupGuard, detach?: boolean): Promise<void>;
+  previewGroupPlacement(placement: EditorGroupPlacement): Promise<EditorGroupPlacementPreview>;
+  commitGroupPlacement(placement: EditorGroupPlacement): Promise<void>;
   /** Validates and commits every change as one native document transaction. */
   editScene(edit: EditorSceneEdit): Promise<void>;
   deleteSelection(token: EditorSelectionToken): Promise<void>;

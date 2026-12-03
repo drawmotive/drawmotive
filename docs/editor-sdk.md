@@ -236,6 +236,14 @@ The document API exposes generated values from scene metadata and every live gra
 
 Selection transfer payloads use version `2`, and system clipboard text uses the `drawmotive/selection:2` envelope. Version `1` payloads and envelopes are rejected. The selection token version is an independent counter.
 
+### Groups and object navigation
+
+Use getGroupContext() for guarded selection eligibility. Pass { includeObjects: true } to also retrieve the object rows and valid destination IDs. Each row describes an object, its direct parent and its canvas bounds. A null destination represents the drawing.
+
+Pass the captured guard to selectObjects(ids, guard), createGroup(guard) or ungroup(guard, detach). Check connectorCount before ungrouping. A frame with attached connectors requires explicit detachment consent. The native operation preserves their displayed endpoint locations, switches the affected connectors to straight routing and clears their waypoints.
+
+previewGroupPlacement({ guard, destinationId, offset }) evaluates a canvas-relative offset in CSS pixels. It returns prospective object bounds, destination bounds and a validity result without editing the drawing. Call commitGroupPlacement with a valid candidate to translate and reparent in one transaction. Reopen the operation if its selection or revision has changed.
+
 ### Discover objects, properties and operations
 
 `getScene()` returns `{ revision, metadata: { type, model, schema }, items: [{ id, type, model, schema }] }`. Each `model` is a detached JSON object, not a mutable reference to the C# object. SDK results are deeply immutable. Modifying a snapshot never edits the document; call `editScene` to commit changes.

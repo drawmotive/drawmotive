@@ -231,6 +231,15 @@ export async function createEditorSession(options = {}, privateOptions) {
     getSelection() { return request('getSelection'); },
     setTool(tool) { return invoke('setTool', () => ({ tool: text(tool,'tool') })); },
     getScene() { return request('getScene'); },
+    getGroupContext(options = {}) { return invoke('getGroupContext', () => {
+      keys(options, ['includeObjects'], 'group context');
+      return { includeObjects: options.includeObjects === undefined ? false : boolean(options.includeObjects, 'includeObjects') };
+    }); },
+    selectObjects(ids, guard) { return request('selectObjects', { ids, guard }); },
+    createGroup(guard) { return request('createGroup', guard); },
+    ungroup(guard, detach = false) { return invoke('ungroup', () => ({ guard, detach: boolean(detach, 'detach') })); },
+    previewGroupPlacement(placement) { return request('previewGroupPlacement', placement); },
+    commitGroupPlacement(placement) { return request('commitGroupPlacement', placement); },
     editScene(edit) { return request('editScene',edit); },
     deleteSelection(token) { return request('deleteSelection',{ token }); },
     cancelInteraction() { return request('cancelInteraction'); },
