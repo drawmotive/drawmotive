@@ -233,6 +233,7 @@ The document API exposes generated values from scene metadata and every live gra
 | `copySelection(token)` | Returns opaque `{ version: 2, data: Uint8Array }` |
 | `pasteSelection(payload, { x, y })` | Clones/remaps the opaque graph through the engine; returns the pasted selection |
 | `pasteImage(data, { x, y })` | Inserts encoded image file bytes (`Uint8Array`) as a self-contained image; returns the pasted selection |
+| `setNodeImage(token, revision, itemId, data)` | Sets or removes the image of an eligible selected node and returns the updated selection |
 
 Selection transfer payloads use version `2`, and system clipboard text uses the `drawmotive/selection:2` envelope. Version `1` payloads and envelopes are rejected. The selection token version is an independent counter.
 
@@ -333,6 +334,8 @@ Endpoint styles use integers `0` none, `1` simple arrow, `2` filled arrow, `3` o
 `EditorSelectionSnapshot` contains `revision`, `token`, `items` and nullable `anchor`. A token contains opaque `session` and numeric `version`; reselection can invalidate it even when the IDs are unchanged. Keep the token associated with the control shown to the user.
 
 Each selected item exposes its generated `model`, small `resolved` presentation values, `id`, `kind`, `bindingItemId`, `textId`, `screenBounds`, capabilities and optional `text`/`boundText`/`startAttachment`/`endAttachment`. Kinds are `Shape`, `Line`, `Group`, `IndependentText` and `BoundText`. Capabilities report `stroke`, `fill`, `cornerRadius`, `editText`, `text`, `verticalTextAlignment`, `line`, `connectorRouting`, `group` and `groupTitle`. `resolved` contains the effective corner radius, effective font style for text (with `size` in drawing units), native `themeValues` tokens and group theme/header values where applicable. Mixed-value aggregation belongs to the UI; the public scene API has no property-specific aggregate DTO.
+
+`resolved.nodeImage` is a boolean for eligible image owners and is absent on older runtimes. Pass the displayed selection's token and revision, the selected node ID, and encoded file bytes (`Uint8Array`) to `setNodeImage`. Pass `null` to remove its image. Native code rejects stale selections and revisions. The command keeps the node ID, geometry and caption.
 
 Attachment observations contain `{ attachment: { kind, ownerId, boundaryId }, boundaryIds, unresolved }`. `routingUnavailable` reports unresolved routing failure. Screen anchors remain native observations, so custom controls do not need to reconstruct canvas geometry.
 

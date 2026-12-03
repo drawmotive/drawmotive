@@ -89,7 +89,9 @@ export interface EditorSelectedObject {
   readonly id: string;
   readonly kind: 'Shape' | 'Line' | 'Group' | 'IndependentText' | 'BoundText';
   readonly bindingItemId: string | null; readonly textId: string | null;
-  readonly capabilities: EditorCapabilities; readonly model: EditorModelObject; readonly resolved: EditorModelObject; readonly screenBounds: EditorScreenBounds;
+  readonly capabilities: EditorCapabilities; readonly model: EditorModelObject; readonly screenBounds: EditorScreenBounds;
+  /** Eligible image owners expose whether an image is present. */
+  readonly resolved: EditorModelObject & { readonly nodeImage?: boolean };
   readonly text?: string | null; readonly boundText?: EditorSelectedObject | null;
   readonly startAttachment?: EditorAttachment | null; readonly endAttachment?: EditorAttachment | null; readonly routingUnavailable: boolean;
 }
@@ -154,6 +156,8 @@ export interface EditorInstance {
   pasteSelection(payload: EditorSelectionPayload, position: { x: number; y: number }): Promise<EditorSelectionSnapshot>;
   /** Inserts encoded image file bytes as a self-contained image at a drawing/model position. */
   pasteImage(data: Uint8Array, position: { x: number; y: number }): Promise<EditorSelectionSnapshot>;
+  /** Sets encoded image bytes on the observed selected node, or removes its image with null. */
+  setNodeImage(token: EditorSelectionToken, revision: string, itemId: string, data: Uint8Array | null): Promise<EditorSelectionSnapshot>;
   copyToClipboard(token:EditorSelectionToken,options?:EditorClipboardCopyOptions):Promise<EditorClipboardCopyResult>;
   /** Omitted position uses the native canvas pointer in drawing/model coordinates. */
   pasteFromClipboard(position?:{x:number;y:number},options?:EditorClipboardPasteOptions):Promise<EditorSelectionSnapshot>;

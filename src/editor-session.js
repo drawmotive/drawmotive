@@ -182,17 +182,21 @@ export async function createEditorSession(options = {}, privateOptions) {
     queue = result.catch(() => {});
     return result;
   }
-  function pasteImage(data, position, type) {
+  function requestImage(method, args, type) {
+    const { data } = args;
     if (lifecycle !== 'ready') return Promise.reject(disposedError());
     if (!isBytes(data)) return Promise.reject(new TypeError('Image data must be a Uint8Array'));
     if (data.byteLength > MAX_IMAGE_INPUT_BYTES)
       return Promise.reject(new EditorError('InvalidArgument', 'The image input exceeds the supported size.'));
-    return request('pasteImage', { data, position }, async (error, copy) => {
+    return request(method, args, async (error, copy) => {
       if (error?.code !== 'UnsupportedImageFormat') throw error;
       const active = () => { if (lifecycle !== 'ready') throw disposedError(); };
       const converted = await convertUnsupportedImage(copy.data, type, { window:hostWindow, active });
-      active(); return native.request('pasteImage', { ...copy, data:converted });
+      active(); return native.request(method, { ...copy, data:converted });
     });
+  }
+  function pasteImage(data, position, type) {
+    return requestImage('pasteImage', { data, position }, type);
   }
   function invoke(method,prepare) { try { return request(method,prepare()); } catch(error) { return Promise.reject(error); } }
   const pagehide = event => { if (!event.persisted) void instance.dispose().catch(report); };
@@ -251,6 +255,10 @@ export async function createEditorSession(options = {}, privateOptions) {
     }); },
     pasteSelection(payload,position) { return request('pasteSelection',{ payload,position }); },
     pasteImage(data,position) { return pasteImage(data,position); },
+    setNodeImage(token, revision, itemId, data) {
+      const args = { token, revision, itemId, data };
+      return data === null ? request('setNodeImage', args) : requestImage('setNodeImage', args);
+    },
     copyToClipboard(token,options) { return clipboard.copy(token,options); },
     pasteFromClipboard(position,options) { return clipboard.paste(position,options); },
     async getPreferences() { const value = await request('getPreferences'); updatePreferences(value); return latestPreferences; },
