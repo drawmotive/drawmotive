@@ -122,6 +122,7 @@ TextGraph to canvas is intentionally a one-way workflow. Canvas edits belong to 
 | `copyToClipboard(token, { system? })` | Copies an opaque graph; reports system success separately from the internal copy |
 | `pasteFromClipboard(position, { source? })` | Pastes a DrawMotive graph or external image; source is `auto`, `system` or `internal` |
 | `pasteImage(data, { x, y })` | Inserts encoded image file bytes (`Uint8Array`) as a self-contained, scalable image through the engine |
+| `setNodeImage(token, revision, itemId, data)` | Sets an eligible selected node image from encoded bytes or removes it with `null` |
 | `onDisposed(listener)` | Releases host UI on disposal or forced page closure |
 
 Image insertion preserves supported original encoded bytes up to 4,000,000 bytes; larger inputs are resized by the engine. Source input is capped at 16 MiB. Only an unsupported native format enters browser conversion, which chooses the smaller PNG or JPEG at quality 0.8.

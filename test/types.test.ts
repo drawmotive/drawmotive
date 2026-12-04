@@ -16,6 +16,13 @@ async function mount(container: HTMLElement) {
   await editor.replacePngDocument(result.png!.bytes);
   const imageSelection = await editor.pasteImage(result.png!.bytes, { x: 120, y: 80 });
   void imageSelection.token;
+  const selection = await editor.getSelection();
+  const node = selection.items[0];
+  const hasNodeImage: boolean | undefined = node.resolved.nodeImage;
+  const updatedSelection = await editor.setNodeImage(selection.token, selection.revision, node.id, hasNodeImage ? null : result.png!.bytes);
+  void updatedSelection.anchor;
+  // @ts-expect-error Node images accept bytes or null.
+  await editor.setNodeImage(selection.token, selection.revision, node.id, new Blob());
   // @ts-expect-error Raster input is encoded file bytes, not a Blob.
   await editor.pasteImage(new Blob(), { x: 120, y: 80 });
   // @ts-expect-error Binary documents are bytes, not base64 text.

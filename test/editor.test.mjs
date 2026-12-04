@@ -236,6 +236,50 @@ test('image insertion shares the native document queue and freezes placement',as
  assert.deepEqual(h.calls.at(-1),{method:'pasteImage',args:{data:Uint8Array.of(1,2,3),position:{x:4,y:8}}});
  await editor.dispose();await assert.rejects(editor.pasteImage(Uint8Array.of(1,2,3),{x:0,y:0}),{code:'EditorDisposed'});
 });
+test('node image edits queue detached inputs and return the updated selection',async t=>{
+ const h=host(t),editor=await h.mount();t.after(()=>editor.dispose());let finish;
+ const data=Uint8Array.of(1,2,3),token={session:'s',version:2},itemId='node';
+ const screenBounds={left:0,top:0,right:10,bottom:10};
+ const capabilities={stroke:true,fill:true,cornerRadius:true,editText:true,text:false,verticalTextAlignment:true,line:false,connectorRouting:false,group:false,groupTitle:false};
+ h.behavior((method,args)=>method==='undo'?new Promise(resolve=>finish=resolve):{
+  revision:args.data===null?'r3':'r2',token:{session:'s',version:2},anchor:screenBounds,
+  items:[{id:itemId,kind:'Shape',bindingItemId:null,textId:null,screenBounds,capabilities,model:{},resolved:{nodeImage:args.data!==null},routingUnavailable:false}],
+ });
+ const undo=editor.undo(),attach=editor.setNodeImage(token,'r1',itemId,data);
+ token.version=9;data[0]=4;
+ await new Promise(setImmediate);assert.deepEqual(h.calls.map(call=>call.method),['undo']);
+ finish(null);await undo;
+ const selected=await attach;assert.equal(selected.items[0].resolved.nodeImage,true);assert.ok(Object.isFrozen(selected.items[0].resolved));
+ const removed=await editor.setNodeImage(selected.token,selected.revision,itemId,null);assert.equal(removed.items[0].resolved.nodeImage,false);
+ assert.deepEqual(h.calls.slice(1),[
+  {method:'setNodeImage',args:{token:{session:'s',version:2},revision:'r1',itemId,data:Uint8Array.of(1,2,3)}},
+  {method:'setNodeImage',args:{token:{session:'s',version:2},revision:'r2',itemId,data:null}},
+ ]);
+});
+test('node image edits reject invalid source types and oversized inputs before native dispatch',async t=>{
+ const h=host(t),editor=await h.mount();t.after(()=>editor.dispose());const token={session:'s',version:2};
+ for(const data of ['AQID',undefined]) await assert.rejects(editor.setNodeImage(token,'r1','node',data),TypeError);
+ const oversized=new Uint8Array(16*1024*1024+1);
+ await assert.rejects(editor.setNodeImage(token,'r1','node',oversized),{code:'InvalidArgument'});
+ assert.equal(h.calls.length,0);
+ await editor.dispose();await assert.rejects(editor.setNodeImage(token,'r1','node',null),{code:'EditorDisposed'});
+});
+test('node image fallback retries the same observed target before later edits',async t=>{
+ const h=host(t);let convert;
+ h.dom.window.createImageBitmap=()=>new Promise(resolve=>convert=resolve);
+ h.dom.window.HTMLCanvasElement.prototype.getContext=()=>({drawImage(){}});
+ h.dom.window.HTMLCanvasElement.prototype.toBlob=done=>done(new Blob([Uint8Array.of(4)]));
+ const editor=await h.mount();t.after(()=>editor.dispose());
+ h.behavior((method,args)=>{
+  if(method==='setNodeImage'&&args.data[0]===9)throw Object.assign(new Error('Decoder unavailable'),{code:'UnsupportedImageFormat'});
+  return {revision:'r2',token:{session:'s',version:2},items:[],anchor:null};
+ });
+ const token={session:'s',version:2},pending=editor.setNodeImage(token,'r1','node',Uint8Array.of(9)),undo=editor.undo();
+ await new Promise(setImmediate);assert.deepEqual(h.calls.map(call=>call.method),['setNodeImage']);
+ convert({width:8,height:4,close(){}});await pending;await undo;
+ assert.deepEqual(h.calls.map(call=>call.method),['setNodeImage','setNodeImage','undo']);
+ assert.deepEqual(h.calls[1].args,{token,revision:'r1',itemId:'node',data:Uint8Array.of(4)});
+});
 test('clipboard is retired before blocked native disposal completes',async t=>{
  const h=host(t);let release,access=0;
  Object.defineProperty(h.dom.window.navigator,'clipboard',{value:{readText(){access++;return Promise.resolve('drawmotive/selection:2\nAQID');},writeText(){access++;return Promise.resolve();}}});
