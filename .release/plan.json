@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "releaseVersion": "0.3.5",
+  "releaseVersion": "0.3.6",
   "channel": "stable",
   "name": "@drawmotive/editor",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "dependencies": {},
   "native": true,
   "publishable": true,
-  "nativeSourceCommit": "ebc80655817380c0eda6fb8275fa58476c7f20fb"
+  "nativeSourceCommit": "572a56238ab98ad54c2ecc7c989404f74f90f26f"
 }
