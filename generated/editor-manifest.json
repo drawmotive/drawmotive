@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "packageName": "@drawmotive/editor",
-  "packageVersion": "0.3.5",
+  "packageVersion": "0.3.6",
   "runtimeVersion": 1,
   "privateSource": {
-    "commit": "ebc80655817380c0eda6fb8275fa58476c7f20fb",
+    "commit": "572a56238ab98ad54c2ecc7c989404f74f90f26f",
     "project": "Editor.Client"
   },
   "assets": [
@@ -34,9 +34,9 @@
       "sha256": "68bea461100733c33e53da27387cdb41c344f895856eb4ccb35ac68f4965c90e"
     },
     {
-      "path": "editor/_framework/Editor.Client.36zke3uj4b.wasm",
-      "bytes": 536857,
-      "sha256": "f5b6f70afb7e5bc0b238342193c2b175e832e0ecbb858d19038adda46b47ea70"
+      "path": "editor/_framework/Editor.Client.ks5mrg5qxk.wasm",
+      "bytes": 586009,
+      "sha256": "2c2ec304bd9c190add6807d9643b16a78c51d06cf31eea1646d95fca5c0afa66"
     },
     {
       "path": "editor/_framework/ExCSS.sx0dk793lh.wasm",
@@ -44,9 +44,9 @@
       "sha256": "005a2093054172848d12d9b32d6f7baed88387595d5869497b18778bd157a4c2"
     },
     {
-      "path": "editor/_framework/Graphics.Core.1m6tdy5hfs.wasm",
-      "bytes": 5064989,
-      "sha256": "b94b78d5c7717e1d09fbd0c32190f402ae84d61051964e7262034b81838a21d3"
+      "path": "editor/_framework/Graphics.Core.llehb56sz5.wasm",
+      "bytes": 5224733,
+      "sha256": "29e3eb2ab5e1d87779f37d24bd9e9366c0a7b47846eb4cefe3cbf62acd0d239b"
     },
     {
       "path": "editor/_framework/HarfBuzzSharp.uydmofg5x3.wasm",
@@ -149,9 +149,9 @@
       "sha256": "73b95872b3b5584675b7a4cfe5edb4eedcf2e3fe0c49bb491045b01e023d857d"
     },
     {
-      "path": "editor/_framework/Microsoft.Extensions.Logging.Abstractions.coub58buj0.wasm",
-      "bytes": 31513,
-      "sha256": "f41a2eafe1ea18fdd926f65eaa59d6415fb7749b290edd6b69b12484ecc32cda"
+      "path": "editor/_framework/Microsoft.Extensions.Logging.Abstractions.0w1f751etx.wasm",
+      "bytes": 32025,
+      "sha256": "50e2aa6a78449a315330305548fef5d63bcb2e53bf9040d4a24a99829db5fd68"
     },
     {
       "path": "editor/_framework/Microsoft.Extensions.Options.p2ktgi2s7x.wasm",
@@ -164,14 +164,14 @@
       "sha256": "98131bf5f9232359d2c5661db86098787527a44b47479d247ae78e925bd7ac87"
     },
     {
-      "path": "editor/_framework/Microsoft.JSInterop.2nx24y4yum.wasm",
-      "bytes": 47385,
-      "sha256": "32dd2604df3fb56bed5bc650b6ba21e2f7352c81011995cb11d01cdc693fb41b"
-    },
-    {
       "path": "editor/_framework/Microsoft.JSInterop.WebAssembly.kthmj8ue8z.wasm",
       "bytes": 12057,
       "sha256": "b876dbe5beef9c4d06c12e90c2cde2a43469d84d1458d67d1b6249af3f00bb85"
+    },
+    {
+      "path": "editor/_framework/Microsoft.JSInterop.owo03h7t5z.wasm",
+      "bytes": 47385,
+      "sha256": "e80a26121ce8f091cc2260ce25a1efdd8e5487b508be2ad3b324ea18f550eb40"
     },
     {
       "path": "editor/_framework/Microsoft.NET.StringTools.q8a3tzwmji.wasm",
@@ -204,9 +204,9 @@
       "sha256": "1b16cfa510bb54267bce0168b983151c0f3e969b4409199bf51d2defd84cac0c"
     },
     {
-      "path": "editor/_framework/RBush.wizmfalqia.wasm",
+      "path": "editor/_framework/RBush.biixwbt4l4.wasm",
       "bytes": 24345,
-      "sha256": "a8fb1b66a54d047cceedf70fbb1865e45846e083589c038b28976d6bcbadfdbd"
+      "sha256": "0d287c247bff60ec8d880bf3acfd536da74ac934eb18fac3b82cd87d432ea0aa"
     },
     {
       "path": "editor/_framework/SkiaSharp.HarfBuzz.4trauu3j9z.wasm",
@@ -219,9 +219,9 @@
       "sha256": "95c3db966b308132ce9029ea9cb21c70f8936474716c31159f2e082178ce094e"
     },
     {
-      "path": "editor/_framework/SkiaSharp.ckw756j4zq.wasm",
-      "bytes": 121625,
-      "sha256": "6432087c960b5a35f0028b400b069453d0517cd9429b7e3c7e276bcfd45a1150"
+      "path": "editor/_framework/SkiaSharp.w5fxqupxk4.wasm",
+      "bytes": 122649,
+      "sha256": "fcd28bf1755ff325e1f513321d1bed42f4df9f0a492d439058836416d9984f60"
     },
     {
       "path": "editor/_framework/Stateless.tkilsudmjk.wasm",
@@ -234,9 +234,9 @@
       "sha256": "add2c30e15c84127fb934cc5476ad305ffeb00de76dd7cbb043739b2695070f0"
     },
     {
-      "path": "editor/_framework/System.Collections.Immutable.xmrojsr5dg.wasm",
+      "path": "editor/_framework/System.Collections.Immutable.qte220ki13.wasm",
       "bytes": 165145,
-      "sha256": "178b328a2b269330ec831587156876818da1e5a22ae228deaf7463d9cf3f73b8"
+      "sha256": "7246407663e004f0aa5babe6f0a6da03e19f1c5b30d3fdaeba4ae7d7f20d60d4"
     },
     {
       "path": "editor/_framework/System.Collections.NonGeneric.ag9nzj9s85.wasm",
@@ -349,9 +349,9 @@
       "sha256": "d64287290f2696a1ef5f28ccc5a2d34a30904bc1f1b203a2f7e735bd7a95902c"
     },
     {
-      "path": "editor/_framework/System.Private.CoreLib.fvoul3xkji.wasm",
-      "bytes": 2423581,
-      "sha256": "6b0a4957ae88e9da5a2822a4a7e80cf848d7197b9f75399bc1da35d0d6fa866b"
+      "path": "editor/_framework/System.Private.CoreLib.gpuoumwcl5.wasm",
+      "bytes": 2424605,
+      "sha256": "74a7625ac434146063b6ae6ffa5ac4b45b757706ed1156a245ce483975f09516"
     },
     {
       "path": "editor/_framework/System.Private.Uri.2ft53xlmy0.wasm",
@@ -382,11 +382,6 @@
       "path": "editor/_framework/System.Reflection.Primitives.sr39afldzp.wasm",
       "bytes": 4889,
       "sha256": "58f1c246f1d965ad1d676d2289420d2dc2d3e352beccdaaa5f9206eb20bd28bc"
-    },
-    {
-      "path": "editor/_framework/System.Runtime.5ryizi5862.wasm",
-      "bytes": 17689,
-      "sha256": "715b19949f3226882ba5b426d4161a0d9f1b1163970519369a32188404a03854"
     },
     {
       "path": "editor/_framework/System.Runtime.CompilerServices.Unsafe.hivufs773i.wasm",
@@ -422,6 +417,11 @@
       "path": "editor/_framework/System.Runtime.Serialization.Primitives.206hjfuts7.wasm",
       "bytes": 5401,
       "sha256": "5e18945bc73822c4f9146d76797e366a125f3416a7a79d38c10f4b3062c74f84"
+    },
+    {
+      "path": "editor/_framework/System.Runtime.b4rfz7xtnl.wasm",
+      "bytes": 17689,
+      "sha256": "f5f95fc2c99986db99cb708266571cf96f6e8bbe92b419f835d35299237d5cc8"
     },
     {
       "path": "editor/_framework/System.Security.Cryptography.Algorithms.27i1f2bwgf.wasm",
@@ -464,9 +464,9 @@
       "sha256": "f27048d5d74dae235948f860c7c78da77d9763335dc0bb76949afea6fbc82fff"
     },
     {
-      "path": "editor/_framework/System.Text.Json.xynkfhgr6o.wasm",
-      "bytes": 468761,
-      "sha256": "59c93bcb9255456870518097714b4f621566403b14d08542aa8dd19d72b603b3"
+      "path": "editor/_framework/System.Text.Json.zuu1pyifjv.wasm",
+      "bytes": 470809,
+      "sha256": "7bb3cf004049a6690c150928fd9f3c63dd04133c1ead8e6178465564365ba93e"
     },
     {
       "path": "editor/_framework/System.Text.RegularExpressions.dtzda3ca4x.wasm",
@@ -521,7 +521,7 @@
     {
       "path": "editor/_framework/dotnet.js",
       "bytes": 65805,
-      "sha256": "94178629efca46ccd731f4a7bf171f7913904dd69d0850a6cd5940138f1fb586"
+      "sha256": "c19d1fa2c7330bcb3aa1ce11c68068827ef3e6e1d82579c5c5401bdb33f092e5"
     },
     {
       "path": "editor/_framework/dotnet.native.d3v7l3nct8.js",
@@ -529,9 +529,9 @@
       "sha256": "d7d53daeb0da61bbba76e2ab063f3f74f425bb5738424cd3443d2a605e706e86"
     },
     {
-      "path": "editor/_framework/dotnet.native.gum9lzcugc.wasm",
-      "bytes": 8395759,
-      "sha256": "e8bca534b6c14464277ed1d558e2cb843cceb04187a38b9a3bf98090f3a52de7"
+      "path": "editor/_framework/dotnet.native.gz2tsisbaa.wasm",
+      "bytes": 8395879,
+      "sha256": "a4a719a72871850a903ef3148a953db83bdd9757e3a9d89bf4357e77e2e77989"
     },
     {
       "path": "editor/_framework/dotnet.runtime.uyfhwbfd13.js",
@@ -545,18 +545,18 @@
     },
     {
       "path": "editor/css/editor-canvas.css",
-      "bytes": 713,
-      "sha256": "b78761acbcfe21d1fc4f7ed22bc1f1f67b352204175120aacd2ff7bd1eb60360"
+      "bytes": 886,
+      "sha256": "235cc159f113c4ce69f4d4ab1057ae54f0aba1786f94bc5a2ebe35e89f032a1a"
     },
     {
       "path": "editor/js/editor-canvas.js",
-      "bytes": 19503,
-      "sha256": "2ac2f61b678b278563965ce0c11f06352777233d883bedc4c702febb4103cf5f"
+      "bytes": 24532,
+      "sha256": "19af09e2a1f0bcd3f36e2337ded002e9e0ab1ba4091aefc5b45904bebe3b9e9e"
     },
     {
       "path": "editor/js/interop.js",
-      "bytes": 3802,
-      "sha256": "7900001151ee92fa2feb5aa5a0a4e8c140be1077b88681e9e7bf3ac20b3b77ef"
+      "bytes": 4089,
+      "sha256": "7f49c5c283453c97290c824eaa51385dbe6f9bb2f0c2c748cd569964948e2e1b"
     },
     {
       "path": "editor/static/FONT-NOTICES.txt",
@@ -751,7 +751,7 @@
     {
       "path": "editor/static/files.json",
       "bytes": 19763,
-      "sha256": "59b8ab85178fa27b0d33a9e9e325f57b4a7bf6ba1de9b80d8953aa2d48e79350"
+      "sha256": "57bafe568b356de6b9faf81bc85bdc32392fe5db7e4c8c4bccfc939152391d31"
     },
     {
       "path": "editor/static/font-catalog.json",
@@ -770,8 +770,8 @@
     },
     {
       "path": "editor/static/themes.css",
-      "bytes": 10461,
-      "sha256": "f8a2a7bad1efd5305c9c5d134f64036d6a02a1bb252a3e609f49c776780987d3"
+      "bytes": 9036,
+      "sha256": "8f7b8682c94fda13c8703a6495d19f7742e9e265712984eca038043ffc1b4053"
     }
   ]
 }

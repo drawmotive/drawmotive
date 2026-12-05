@@ -86,6 +86,13 @@ globalThis.drawmotiveCanvas = Object.freeze({
     const options = current().options;
     return JSON.stringify({ textEditing: options.textEditing ?? 'inline', initialEditingEnabled: options.initialEditingEnabled ?? true, licenseKey: options.licenseKey });
   },
+  objectDropLayoutChanged: tip => current().container.dispatchEvent(
+    new CustomEvent('drawmotive:object-drop-layout', { bubbles: true, detail: tip })),
+  routeObjectDrop: async payload => {
+    const owner = current();
+    owner.objectDropWorker ??= createObjectDropWorker(owner);
+    return owner.objectDropWorker.route(payload);
+  },
   failed: failure => {
     const owner = current();
     const startupFailure = typeof failure === 'string' ? error('StartupFailed', failure) : failure;
@@ -165,16 +172,10 @@ function loadAsset(tag, attributes) {
     document.head.appendChild(node);
   });
 }
-function startRuntime(assetBaseUrl, assetPaths = {}) {
-  const assetVersion = JSON.stringify([assetBaseUrl, assetPaths]);
-  if (runtimeStartup) {
-    if (runtimeAssetVersion !== assetVersion) throw error('InvalidArgument', 'A page must use one editor asset version.');
-    return runtimeStartup;
-  }
-  runtimeAssetBaseUrl = assetBaseUrl;
-  runtimeAssetVersion = assetVersion;
+/** Resolves the release selected by the page for both editor and headless worker startup. */
+function createRuntimeAssetResolver(assetBaseUrl, assetPaths = {}) {
   const base = new URL(assetBaseUrl);
-  function assetUrl(logical) {
+  return logical => {
     const original = new URL(logical, base);
     const relative = original.origin === base.origin && original.pathname.startsWith(base.pathname)
       ? original.pathname.slice(base.pathname.length) : '';
@@ -185,14 +186,42 @@ function startRuntime(assetBaseUrl, assetPaths = {}) {
     if (version) published.searchParams.set('v', version);
     published.hash = original.hash;
     return published;
+  };
+}
+function publicationIntegrity(url) {
+  const version = url.searchParams.get('v');
+  return /^[a-f0-9]{64}$/.test(version)
+    ? 'sha256-' + btoa(String.fromCharCode(...version.match(/../g).map(byte => parseInt(byte, 16)))) : undefined;
+}
+function runtimeResourceLoader(assetUrl) {
+  return (type, _name, uri, integrity) => {
+    const url = assetUrl(uri);
+    if (type === 'dotnetjs') return url.href;
+    const publishedIntegrity = publicationIntegrity(url);
+    const immutableWasm = !publishedIntegrity && /[.][a-z0-9]{10}[.]wasm$/.test(url.pathname) && !!integrity;
+    const revalidate = () => fetch(url.href, { cache: 'no-cache', integrity: integrity || publishedIntegrity });
+    if (!immutableWasm) return revalidate();
+    // Chromium can store an error body even when SRI rejects it. Revalidate
+    // the same fingerprinted URL once so the runtime can escape that cache entry.
+    return fetch(url.href, { cache: 'force-cache', integrity }).then(
+      response => response.ok ? response : revalidate(),
+      error => {
+        if (!(error instanceof TypeError)) throw error;
+        return revalidate();
+      },
+    );
+  };
+}
+function startRuntime(assetBaseUrl, assetPaths = {}) {
+  const assetVersion = JSON.stringify([assetBaseUrl, assetPaths]);
+  if (runtimeStartup) {
+    if (runtimeAssetVersion !== assetVersion) throw error('InvalidArgument', 'A page must use one editor asset version.');
+    return runtimeStartup;
   }
-  // Managed imports and Blazor boot use the same release selected by the page.
+  runtimeAssetBaseUrl = assetBaseUrl;
+  runtimeAssetVersion = assetVersion;
+  const assetUrl = createRuntimeAssetResolver(assetBaseUrl, assetPaths);
   resolveRuntimeAsset = assetUrl;
-  function publicationIntegrity(url) {
-    const version = url.searchParams.get('v');
-    return /^[a-f0-9]{64}$/.test(version)
-      ? 'sha256-' + btoa(String.fromCharCode(...version.match(/../g).map(byte => parseInt(byte, 16)))) : undefined;
-  }
   function bootAsset(logical, attribute) {
     const url = assetUrl(logical), integrity = publicationIntegrity(url);
     return integrity ? { [attribute]: url.href, integrity, crossOrigin: 'anonymous' } : { [attribute]: url.href };
@@ -205,27 +234,88 @@ function startRuntime(assetBaseUrl, assetPaths = {}) {
       loadAsset('link', { rel: 'stylesheet', ...bootAsset('Editor.Client.styles.css', 'href') }),
       loadAsset('script', bootAsset('_framework/blazor.webassembly.js', 'src')),
     ]);
-    await Blazor.start({ loadBootResource: (type, _name, uri, integrity) => {
-      const url = assetUrl(uri);
-      if (type === 'dotnetjs') return url.href;
-      const publishedIntegrity = publicationIntegrity(url);
-      const immutableWasm = !publishedIntegrity && /[.][a-z0-9]{10}[.]wasm$/.test(url.pathname) && !!integrity;
-      const revalidate = () => fetch(url.href, { cache: 'no-cache', integrity: integrity || publishedIntegrity });
-      if (!immutableWasm) return revalidate();
-      // Chromium can store an error body even when SRI rejects it. Revalidate
-      // the same fingerprinted URL once so the runtime can escape that cache entry.
-      return fetch(url.href, { cache: 'force-cache', integrity }).then(
-        response => response.ok ? response : revalidate(),
-        error => {
-          if (!(error instanceof TypeError)) throw error;
-          return revalidate();
-        },
-      );
-    } });
+    await Blazor.start({ loadBootResource: runtimeResourceLoader(assetUrl) });
     // Blazor.start starts the async managed entry point without awaiting renderer creation.
     await rendererReady;
   })();
   return runtimeStartup;
+}
+/** The drop transaction owns one routing request at a time. */
+function createObjectDropWorker(owner) {
+  const { assetBaseUrl, assetPaths } = owner;
+  const entry = resolveRuntimeAsset('js/editor-canvas.js');
+  // A Blob entry gives cross-origin SDK and VS Code assets a same-origin worker.
+  const blobUrl = entry.origin === new URL(globalThis.location.href).origin ? null
+    : URL.createObjectURL(new Blob(['import ' + JSON.stringify(entry.href) + ';'], { type: 'text/javascript' }));
+  let worker;
+  try { worker = new Worker(blobUrl ?? entry.href, { type: 'module', name: 'drawmotive-object-drop-routing' }); }
+  catch (failure) {
+    if (blobUrl) URL.revokeObjectURL(blobUrl);
+    throw error('ObjectDropRoutingFailed', 'The object drop routing worker could not start.', failure);
+  }
+  let pending, startup = { assetBaseUrl, assetPaths };
+  function close(failure) {
+    if (owner.objectDropWorker?.close !== close) return;
+    owner.objectDropWorker = undefined;
+    if (pending) {
+      clearTimeout(pending.timer);
+      pending.reject(failure);
+      pending = undefined;
+    }
+    worker.terminate();
+    if (blobUrl) URL.revokeObjectURL(blobUrl);
+  }
+  const fail = message => close(error('ObjectDropRoutingFailed', message));
+  worker.onmessage = ({ data }) => {
+    if (data?.failure != null) return fail(data.failure);
+    if (!pending) return;
+    if (!(data?.payload instanceof Uint8Array)) return fail('The object drop routing worker returned invalid data.');
+    clearTimeout(pending.timer);
+    pending.resolve(data.payload);
+    pending = undefined;
+  };
+  worker.onerror = event => fail(event.message || 'The object drop routing worker failed.');
+  worker.onmessageerror = () => fail('The object drop routing worker returned unreadable data.');
+  function post(payload) {
+    worker.postMessage({ ...startup, payload });
+    startup = undefined;
+  }
+  return {
+    close,
+    warm() {
+      try { post(); }
+      catch (failure) { close(failure); }
+    },
+    route: payload => new Promise((resolve, reject) => {
+      if (pending) throw error('ObjectDropRoutingFailed', 'An object drop is already routing.');
+      const timer = setTimeout(() => fail('The object drop routing worker stopped responding.'), 120000);
+      pending = { resolve, reject, timer };
+      try { post(payload); }
+      catch (failure) { close(error('ObjectDropRoutingFailed', 'The object drop routing payload could not be sent.', failure)); }
+    }),
+  };
+}
+/** Starts Mono in a dedicated worker and binds only the routing export. */
+async function loadObjectDropExport(assetBaseUrl, assetPaths) {
+  const assetUrl = createRuntimeAssetResolver(assetBaseUrl, assetPaths);
+  const { dotnet } = await import(/* @vite-ignore */ assetUrl('_framework/dotnet.js').href);
+  const runtime = await dotnet.withResourceLoader(runtimeResourceLoader(assetUrl)).create();
+  const exports = await runtime.getAssemblyExports(runtime.getConfig().mainAssemblyName);
+  const route = exports.Editor?.Client?.Canvas?.ObjectDropRoutingWorker?.Route;
+  if (typeof route !== 'function') throw new Error('The object drop routing export is unavailable.');
+  return route;
+}
+if (typeof DedicatedWorkerGlobalScope !== 'undefined' && globalThis instanceof DedicatedWorkerGlobalScope) {
+  let routing;
+  globalThis.onmessage = async ({ data: { payload, assetBaseUrl, assetPaths } }) => {
+    try {
+      routing ??= loadObjectDropExport(assetBaseUrl, assetPaths);
+      const route = await routing;
+      if (payload === undefined) return;
+      const result = route(payload);
+      globalThis.postMessage({ payload: result }, [result.buffer]);
+    } catch (failure) { globalThis.postMessage({ failure: failure?.message ?? String(failure) }); }
+  };
 }
 function readResponse(owner, serialized, binaries = []) {
   const response = decodeResponse(serialized, binaries);
@@ -302,7 +392,8 @@ async function browserPasteSource(data, requireActive) {
 export async function mountCanvas({ container, assetBaseUrl, assetPaths, options, drawingId, platform: platformCallback, emit: emitCallback, signal }) {
   if (activeCanvas) throw error('EditorAlreadyMounted', 'Only one DrawMotive canvas can be mounted on a page.');
   if (signal?.aborted) throw error('Aborted', 'Canvas startup was aborted.');
-  const owner = { container, options, drawingId, platform: platformCallback, emit: emitCallback, closing: false, closed: false };
+  const owner = { container, options, drawingId, assetBaseUrl: new URL(assetBaseUrl, document.baseURI).href, assetPaths,
+    platform: platformCallback, emit: emitCallback, closing: false, closed: false };
   activeCanvas = owner;
   const requireActive = () => {
     if (activeCanvas !== owner || owner.closing || owner.closed) throw error('EditorDisposed', 'The canvas is unavailable.');
@@ -328,6 +419,8 @@ export async function mountCanvas({ container, assetBaseUrl, assetPaths, options
       // RemoveRootComponent returns before asynchronous component/scope disposal.
       await disposed;
     }
+    // Managed disposal drains entered drops, including those waiting to submit their routing snapshot.
+    owner.objectDropWorker?.close(error('EditorDisposed', 'The canvas is unavailable.'));
     owner.closed = true;
     owner.reference = null;
     container.classList.remove('drawmotive-canvas-host');
@@ -335,7 +428,7 @@ export async function mountCanvas({ container, assetBaseUrl, assetPaths, options
     if (activeCanvas === owner) activeCanvas = undefined;
   };
   try {
-    await startRuntime(new URL(assetBaseUrl, document.baseURI).href, assetPaths);
+    await startRuntime(owner.assetBaseUrl, assetPaths);
     if (failure) throw failure;
     root = await Blazor.rootComponents.add(container, 'drawmotive-canvas', {});
     await ready;
@@ -348,13 +441,24 @@ export async function mountCanvas({ container, assetBaseUrl, assetPaths, options
   return {
     // The private site loader owns this preparation capability and drains it
     // before native disposal. The public SDK only uses request and dispose.
-    compileTextGraph: async source => {
+    compileTextGraph: async (source, newDocument = false) => {
       if (owner.closing || owner.closed) throw error('EditorDisposed', 'The canvas is unavailable.');
-      return invokeNative(owner, 'CompileSiteTextGraphAsync', source);
+      // Only this canvas can reuse its routing worker when the prepared graph is pasted.
+      if (!newDocument && !owner.objectDropWorker) {
+        try {
+          owner.objectDropWorker = createObjectDropWorker(owner);
+          owner.objectDropWorker.warm();
+        } catch { /* Canvas compilation also works in hosts without Worker support. */ }
+      }
+      return invokeNative(owner, 'CompileSiteTextGraphAsync', source, newDocument);
     },
     present: async action => {
       if (owner.closing || owner.closed) throw error('EditorDisposed', 'The canvas is unavailable.');
       return invokeNative(owner, 'PresentSiteDrawingAsync', action);
+    },
+    renderPrintDrawing: () => {
+      requireActive();
+      return owner.reference.invokeMethod('RenderSitePrintDrawing');
     },
     request: async (method, args) => {
       requireActive();

@@ -86,7 +86,7 @@
     --blend-mode: SrcOver;
 
     /* Shape and typography defaults are shared by both appearances and stylings. */
-    --shape-corner-radius: 10px;
+    --shape-corner-radius: 5px;
     --shape-shadow-sigma: 0;
     --shape-shadow-offset-y: 0;
     --shape-shadow-opacity: 0;
@@ -121,8 +121,7 @@
     --group-header-visible: true;
     --group-header-padding: 12px var(--group-content-padding);
     --group-header-content-gap: 16px;
-    /* Preserve legacy padding overrides until a host explicitly sets the modern property. */
-    --group-content-padding: var(--textgraph-group-padding);
+    --group-content-padding: 24px;
     --standard-group-header-min-height: 0;
     --group-header-min-height: var(--standard-group-header-min-height);
     --group-title-font-family: var(--text-body-font-family);
@@ -134,6 +133,7 @@
 
     --line-dashed-pattern: 2.5 2.5;
     --line-dotted-pattern: 1 2.5;
+    --line-label-text-padding: 3px 6px;
     --line-label-background-opacity: 0.8;
     --line-label-background-padding: 1px 2px;
     --editor-text-background-role: background;
@@ -156,37 +156,6 @@
     --number-dark-text-role: background;
     --number-dark-stroke-role: background;
     --number-dark-stroke-width: 1px;
-
-    /* TextGraph Styles */
-    --textgraph-node-min-width: 80px;
-    --textgraph-node-fixed-height: 40px;
-    --textgraph-node-character-width: 8px;
-    --textgraph-node-horizontal-padding: 24px;
-    --textgraph-canvas-hint-width: 800px;
-    --textgraph-canvas-hint-height: 600px;
-    --textgraph-default-node-gap: 40px;
-    --textgraph-default-group-gap: 80px;
-    --textgraph-default-layer-gap: 120px;
-    --textgraph-default-port-gap: 12px;
-    --textgraph-default-route-clearance: 16px;
-    --textgraph-layout-padding: 12px;
-    --textgraph-group-padding: 24px;
-    --textgraph-shared-band-lane-gap: 16px;
-    --textgraph-long-edge-route-clearance: 24px;
-    --textgraph-edge-label-reservation-step: 16px;
-    --textgraph-edge-label-self-loop-padding: 8px;
-    --textgraph-edge-label-center-nudge-limit: 12px;
-    --textgraph-edge-label-font-size: medium;
-    --textgraph-edge-label-padding: 3px 6px;
-    --textgraph-edge-label-opacity: 0.88;
-    --textgraph-preview-export-padding: 48px;
-    --textgraph-preview-group-corner-radius: 4px;
-    --textgraph-preview-node-corner-radius: 3px;
-    --textgraph-preview-edge-corner-radius: 8px;
-    --textgraph-preview-group-header-height: 22px;
-    --textgraph-preview-polyline-route-color: secondary-stroke;
-
-    --textgraph-default-opacity: 1;
 }
 
 /* Original hardware-inspired materials: Graphite, Ceramic, Natural Titanium, Blue Titanium and Desert Titanium.
@@ -264,7 +233,6 @@
     --group-title-align: left;
     --group-header-padding: 16px 24px;
     --group-corner-radius: 24px;
-    --textgraph-preview-node-corner-radius: 16px;
     --line-label-background-opacity: 0.96;
     --line-label-background-padding: 3px 6px;
 }

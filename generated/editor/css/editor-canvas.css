@@ -9,6 +9,11 @@
   --z-text-edit: 1;
 }
 .drawmotive-canvas-host canvas { display: block; outline: none; }
+.drawmotive-canvas-host canvas:focus-visible {
+  /* Keep the focus ring inside the clipped host. */
+  outline: 3px solid var(--dm-focus, #007aff);
+  outline-offset: -3px;
+}
 .drawmotive-canvas-host [contenteditable] { margin: 0; }
 /* Placeholder display never enters editable text or native input history. */
 .drawmotive-canvas-host [data-testid="d-canvas-content-editable"][data-initial-placeholder]:empty::before {

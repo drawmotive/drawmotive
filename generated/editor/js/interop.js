@@ -28,6 +28,11 @@ export function setupCanvasFocusHandler() {
         canvas.removeEventListener('pointerdown', canvas._focusHandler);
     }
 
+    // A named group exposes the focused canvas separately from its host.
+    const title = canvas.closest('.drawmotive-canvas-host')?.getAttribute('aria-label');
+    canvas.setAttribute('role', 'group');
+    canvas.setAttribute('aria-label', title?.trim() ? title : 'Drawing canvas');
+
     // Native canvas focus keeps document shortcuts out of host inputs and React menus.
     canvas.tabIndex = 0;
     canvas._focusHandler = event => {
