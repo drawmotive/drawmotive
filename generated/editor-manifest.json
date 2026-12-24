@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "packageName": "@drawmotive/editor",
-  "packageVersion": "0.3.6",
+  "packageVersion": "0.3.7",
   "runtimeVersion": 1,
   "privateSource": {
-    "commit": "572a56238ab98ad54c2ecc7c989404f74f90f26f",
+    "commit": "de2b9e032be82f19f9e3bf75d64eb0497e768111",
     "project": "Editor.Client"
   },
   "assets": [
@@ -34,9 +34,9 @@
       "sha256": "68bea461100733c33e53da27387cdb41c344f895856eb4ccb35ac68f4965c90e"
     },
     {
-      "path": "editor/_framework/Editor.Client.ks5mrg5qxk.wasm",
+      "path": "editor/_framework/Editor.Client.2b91aqdb7f.wasm",
       "bytes": 586009,
-      "sha256": "2c2ec304bd9c190add6807d9643b16a78c51d06cf31eea1646d95fca5c0afa66"
+      "sha256": "a2984639c80c817faddccf0ded7e3f114853a59d251b393a9535af39eea0aa69"
     },
     {
       "path": "editor/_framework/ExCSS.sx0dk793lh.wasm",
@@ -44,9 +44,9 @@
       "sha256": "005a2093054172848d12d9b32d6f7baed88387595d5869497b18778bd157a4c2"
     },
     {
-      "path": "editor/_framework/Graphics.Core.llehb56sz5.wasm",
-      "bytes": 5224733,
-      "sha256": "29e3eb2ab5e1d87779f37d24bd9e9366c0a7b47846eb4cefe3cbf62acd0d239b"
+      "path": "editor/_framework/Graphics.Core.pgzlssqea9.wasm",
+      "bytes": 4412701,
+      "sha256": "c95224d38a5d102f6b670d3b97267b5993294440b6655cc11940ddd1f095dfc3"
     },
     {
       "path": "editor/_framework/HarfBuzzSharp.uydmofg5x3.wasm",
@@ -99,9 +99,9 @@
       "sha256": "32f0c2f3fbd138a1446f4758f1876c58560e94dccc596e1acdb47ea87391078b"
     },
     {
-      "path": "editor/_framework/Microsoft.Extensions.Configuration.Abstractions.gol3euaj3d.wasm",
+      "path": "editor/_framework/Microsoft.Extensions.Configuration.Abstractions.z7z8hsnayi.wasm",
       "bytes": 6425,
-      "sha256": "80f604a7bd199abc589692d0c3b85cc5d9886d0eaf9a5bb12cff1c7f2a155b3a"
+      "sha256": "4ff54632e562869762887d5a2cb16dc2c3957cd4e369e034cdbc0cfd77cbef83"
     },
     {
       "path": "editor/_framework/Microsoft.Extensions.Configuration.EnvironmentVariables.vaqacjgd1g.wasm",
@@ -124,14 +124,14 @@
       "sha256": "fc637ae905b9072ddab8a0c1e9aee8935cae928636a88b67dfaaf3b7e62187a0"
     },
     {
-      "path": "editor/_framework/Microsoft.Extensions.DependencyInjection.Abstractions.i2acqlw1k4.wasm",
+      "path": "editor/_framework/Microsoft.Extensions.DependencyInjection.Abstractions.mt2vnqubqy.wasm",
       "bytes": 27417,
-      "sha256": "063449250e57f8c2d0ba7583e8fcd14eca8c714712abda60d1ac69a996384cea"
+      "sha256": "f6206521fe30dd47e3f014fc879b3fd29faf194e86a04696ad35ec5e5511db27"
     },
     {
-      "path": "editor/_framework/Microsoft.Extensions.Diagnostics.Abstractions.qz20gv1zfo.wasm",
+      "path": "editor/_framework/Microsoft.Extensions.Diagnostics.Abstractions.ynojphq9gf.wasm",
       "bytes": 8473,
-      "sha256": "da343b8e27b0f6afb929ef22e1f97e44294dd6493dbb47a39454c21f22168384"
+      "sha256": "9e80c7dd5e9f6ca6497b88d103e6bf436af50ec348fbb12274638159ffbf1418"
     },
     {
       "path": "editor/_framework/Microsoft.Extensions.Diagnostics.es1aeztafo.wasm",
@@ -139,9 +139,9 @@
       "sha256": "8eb1b499da6cb7487a1a935262728be82188a68aa58ce01a8bbe4dc79bee7a8c"
     },
     {
-      "path": "editor/_framework/Microsoft.Extensions.Hosting.Abstractions.vst51dewkm.wasm",
+      "path": "editor/_framework/Microsoft.Extensions.Hosting.Abstractions.aa3lf5ya9h.wasm",
       "bytes": 5913,
-      "sha256": "e104d172316489dfc743a2d26b8b0e521d008de9848cb5635f297f7d5e790e43"
+      "sha256": "e246202b0e123b634f28fe2d12ababc2c9fd2cee0184fdef539981a2460f668a"
     },
     {
       "path": "editor/_framework/Microsoft.Extensions.Logging.3o92ck4er0.wasm",
@@ -149,19 +149,19 @@
       "sha256": "73b95872b3b5584675b7a4cfe5edb4eedcf2e3fe0c49bb491045b01e023d857d"
     },
     {
-      "path": "editor/_framework/Microsoft.Extensions.Logging.Abstractions.0w1f751etx.wasm",
+      "path": "editor/_framework/Microsoft.Extensions.Logging.Abstractions.xhibxqoecm.wasm",
       "bytes": 32025,
-      "sha256": "50e2aa6a78449a315330305548fef5d63bcb2e53bf9040d4a24a99829db5fd68"
+      "sha256": "659b9f49dda592a34ae41d776a5c02104667902e5963396a2004bb8cad282064"
     },
     {
-      "path": "editor/_framework/Microsoft.Extensions.Options.p2ktgi2s7x.wasm",
+      "path": "editor/_framework/Microsoft.Extensions.Options.5i1kxp58fx.wasm",
       "bytes": 26393,
-      "sha256": "e1c2261f3ba41d7d5aa546e74eb1b506922a5c72fccc5050d3b657abb02f793d"
+      "sha256": "63a649fa809bff5cec85626608bf8c48a784ba7b8033d5d2f0fc3f76827ea00f"
     },
     {
-      "path": "editor/_framework/Microsoft.Extensions.Primitives.8svecu1up5.wasm",
+      "path": "editor/_framework/Microsoft.Extensions.Primitives.3i6innme4g.wasm",
       "bytes": 8473,
-      "sha256": "98131bf5f9232359d2c5661db86098787527a44b47479d247ae78e925bd7ac87"
+      "sha256": "6b0446f8abe927386b5c307a2eee805b0e22c3a1ddfd2f80bd78b554902da028"
     },
     {
       "path": "editor/_framework/Microsoft.JSInterop.WebAssembly.kthmj8ue8z.wasm",
@@ -204,9 +204,9 @@
       "sha256": "1b16cfa510bb54267bce0168b983151c0f3e969b4409199bf51d2defd84cac0c"
     },
     {
-      "path": "editor/_framework/RBush.biixwbt4l4.wasm",
+      "path": "editor/_framework/RBush.o407d3kxcp.wasm",
       "bytes": 24345,
-      "sha256": "0d287c247bff60ec8d880bf3acfd536da74ac934eb18fac3b82cd87d432ea0aa"
+      "sha256": "986a5ae49e464789cc27608f2b4b3904c0a6f63588ae163e8ce5af6cec65c10e"
     },
     {
       "path": "editor/_framework/SkiaSharp.HarfBuzz.4trauu3j9z.wasm",
@@ -219,9 +219,9 @@
       "sha256": "95c3db966b308132ce9029ea9cb21c70f8936474716c31159f2e082178ce094e"
     },
     {
-      "path": "editor/_framework/SkiaSharp.w5fxqupxk4.wasm",
+      "path": "editor/_framework/SkiaSharp.gys2rjizno.wasm",
       "bytes": 122649,
-      "sha256": "fcd28bf1755ff325e1f513321d1bed42f4df9f0a492d439058836416d9984f60"
+      "sha256": "e8f9f69f715f95e9ba75d4e502aab7daa9f2ae8a228dd36b57dcba3396264e79"
     },
     {
       "path": "editor/_framework/Stateless.tkilsudmjk.wasm",
@@ -229,284 +229,284 @@
       "sha256": "4d75bc208471e59c77290d10761b3156f2b0952eb5b843cdaa45a4419af817cc"
     },
     {
-      "path": "editor/_framework/System.Collections.Concurrent.ftzoik0p09.wasm",
-      "bytes": 20761,
-      "sha256": "add2c30e15c84127fb934cc5476ad305ffeb00de76dd7cbb043739b2695070f0"
+      "path": "editor/_framework/System.39daekcuv4.wasm",
+      "bytes": 4889,
+      "sha256": "69c02db0be503f0caa8970b006ea2e0ba1b39df5f374a95f8bba81c0e6992720"
     },
     {
-      "path": "editor/_framework/System.Collections.Immutable.qte220ki13.wasm",
+      "path": "editor/_framework/System.Collections.Concurrent.mve6czvzgm.wasm",
+      "bytes": 20761,
+      "sha256": "d2383af5397d80f40f396e57503c426896ac07ae6c67e52dfd3613230406da48"
+    },
+    {
+      "path": "editor/_framework/System.Collections.Immutable.xxw1o84e47.wasm",
       "bytes": 165145,
-      "sha256": "7246407663e004f0aa5babe6f0a6da03e19f1c5b30d3fdaeba4ae7d7f20d60d4"
+      "sha256": "fbaa1e7e02ac8c089517e68f95c0c104cd08c7129cdc1646e0c94d4de8200a36"
     },
     {
-      "path": "editor/_framework/System.Collections.NonGeneric.ag9nzj9s85.wasm",
+      "path": "editor/_framework/System.Collections.NonGeneric.f1kvn5rwbl.wasm",
       "bytes": 8473,
-      "sha256": "66b1c14a3ece5ad793be26dbcaf429833189ad7b88b4a1e7cdc984ef6f446aae"
+      "sha256": "33d2e6290083a12b1ec499383684f9fc05a6f5e44beca4189d72ce3b4023d9a9"
     },
     {
-      "path": "editor/_framework/System.Collections.Specialized.uytqgdafxr.wasm",
+      "path": "editor/_framework/System.Collections.Specialized.b16dttpt2v.wasm",
       "bytes": 10521,
-      "sha256": "36de006ab932d0e75a1d2ac2507b69ac122ba5ae4478c4924780147b47cbbd3d"
+      "sha256": "cf00a94a3da8bb2b059b19c2b5d571b8806de09d3cecca54ac19d8707a263f07"
     },
     {
-      "path": "editor/_framework/System.Collections.yd4a9hcggs.wasm",
-      "bytes": 73497,
-      "sha256": "b681ebed78eb49652d42073404ca3f7665f5a95ddcc6bca37022d0bebdd894b2"
+      "path": "editor/_framework/System.Collections.i9bhtwwuyg.wasm",
+      "bytes": 74521,
+      "sha256": "4690e7710828af28708475b56cf5aba7a8daeb58ba2c0e6d368a8027342835ea"
     },
     {
-      "path": "editor/_framework/System.ComponentModel.Annotations.h67nccjkpk.wasm",
+      "path": "editor/_framework/System.ComponentModel.61eo8296i1.wasm",
+      "bytes": 4889,
+      "sha256": "f642a975b037fd26a5598924c398ee6ddd74b723fbae393b057a67665a44e573"
+    },
+    {
+      "path": "editor/_framework/System.ComponentModel.Annotations.n2wdmsu113.wasm",
       "bytes": 24857,
-      "sha256": "e70f88bd60650a0aa56a4025661c96de4d3dc1f379654461cd888a2318079e47"
+      "sha256": "9fc9f6cbce2d0ccc3a58957d5fdc61b0fe6616fbf1318456679ec3919ab8c8d3"
     },
     {
-      "path": "editor/_framework/System.ComponentModel.Primitives.c2darp06t0.wasm",
+      "path": "editor/_framework/System.ComponentModel.Primitives.13ecf20vam.wasm",
       "bytes": 12057,
-      "sha256": "5c20987ad21d26e4f7c66c0edc6f5922378b6a3f796bebcc7281ea22928eac4f"
+      "sha256": "b3b62577d82efda2f681dc6c6394e4735637d11767332dc15d012c24941de3ec"
     },
     {
-      "path": "editor/_framework/System.ComponentModel.TypeConverter.p7225hzhfa.wasm",
+      "path": "editor/_framework/System.ComponentModel.TypeConverter.8mr97fh213.wasm",
       "bytes": 110361,
-      "sha256": "b5f0ee239efc6cbd76b3e341b68769e3d5be2f044813323acb69d2ae80813974"
+      "sha256": "f078bcdf6a2d022ef18f9f64a06d6241c2d23e19161e4fe359145ecf0a8a275c"
     },
     {
-      "path": "editor/_framework/System.ComponentModel.dre8ytm0cg.wasm",
-      "bytes": 4889,
-      "sha256": "b95249513d432aee510a8c04eebd8a5b3c0df50f44a74f97622d1d83b944befb"
-    },
-    {
-      "path": "editor/_framework/System.Console.9jro0ixgqg.wasm",
+      "path": "editor/_framework/System.Console.o4ij8t8doo.wasm",
       "bytes": 15129,
-      "sha256": "653920ed07779bc51c70441b4772c4fae0edd59190bde9f40e6fd873b089b358"
+      "sha256": "78c1966a515ed4dc977c4448e08943026601bdab423a3d8de65530d6a5876793"
     },
     {
-      "path": "editor/_framework/System.Diagnostics.DiagnosticSource.bdj4oka8ez.wasm",
+      "path": "editor/_framework/System.Diagnostics.DiagnosticSource.qlml46ras8.wasm",
       "bytes": 70425,
-      "sha256": "f13cceb478606d66f491ef25636d759723189cebf87ff10e6523ed38f39071b2"
+      "sha256": "520ec94682458813d92b34b9089e4a1b1226e3a428be166ca71c86ed6bea61fd"
     },
     {
-      "path": "editor/_framework/System.Diagnostics.StackTrace.rkf9e1cwbi.wasm",
+      "path": "editor/_framework/System.Diagnostics.StackTrace.u1p9yh100h.wasm",
       "bytes": 4889,
-      "sha256": "e51678ac3194b1ddc3ec43d14acb81eb338522c937c6ee443afa5de246eab671"
+      "sha256": "123d769f12f416e87c02130be830aae68734ca8202b01fa56a52f41ccb1a9abd"
     },
     {
-      "path": "editor/_framework/System.Diagnostics.Tracing.0ymrhqvojr.wasm",
+      "path": "editor/_framework/System.Diagnostics.Tracing.c7totnn76e.wasm",
       "bytes": 4889,
-      "sha256": "e8f503533adb2690195fc45e5f9da2bbc34e990b2213e64cc36369f2b93915a6"
+      "sha256": "d8d299934627717f6b0a806cb5022fe1c3ab6346537f6819cfb1f8b08e5887f2"
     },
     {
-      "path": "editor/_framework/System.Formats.Asn1.qme9pr4slt.wasm",
+      "path": "editor/_framework/System.Formats.Asn1.4hrq9imez9.wasm",
       "bytes": 55065,
-      "sha256": "ae0895f3d5cb2fa4d0b376236bfbb3b489912f457615c4175835dbafb287df27"
+      "sha256": "68e19cf522980063e0c33b85f6cf25417e5e3f58f93ba04c91dc81ef1f0a102e"
     },
     {
-      "path": "editor/_framework/System.IO.Compression.Brotli.kd8w4zabdx.wasm",
+      "path": "editor/_framework/System.IO.Compression.Brotli.3nbqn9hf85.wasm",
       "bytes": 5401,
-      "sha256": "684216590e67dc3e241495b990bd9399fd5bd2c735b22226df08b7d0e6ca2208"
+      "sha256": "91375e45c447e0d397dcf8599d09709389b84e21f6f3632db2e237b0327693e9"
     },
     {
-      "path": "editor/_framework/System.IO.Compression.lkbz51n4rw.wasm",
+      "path": "editor/_framework/System.IO.Compression.e7u91718al.wasm",
       "bytes": 32537,
-      "sha256": "aba15d80630fe716f581909c0082229a7d0dacacd99aa81c92421901a12e378e"
+      "sha256": "2a2e4ab7aae251404073c6b3b5aee02c756b9b37dba18cfd2daccfe3304e4b13"
     },
     {
-      "path": "editor/_framework/System.IO.Pipelines.6omhefc5m1.wasm",
+      "path": "editor/_framework/System.IO.Pipelines.gk1o1s4llo.wasm",
       "bytes": 5913,
-      "sha256": "fa08176bf00f1319b540105fc9a776c9789a48ec4b73ff69da46dce56ae2cb95"
+      "sha256": "10d16e2035314850d233eceb8c890040b3f84f29554012280bf19b4d81439921"
     },
     {
-      "path": "editor/_framework/System.Linq.Expressions.iygx0j2jke.wasm",
+      "path": "editor/_framework/System.Linq.Expressions.7x2botz7n3.wasm",
       "bytes": 367897,
-      "sha256": "e61f45b269a6d8f1f16d7f5a9132365097fc2428922fe43e96e1f5ba1e3b5c9e"
+      "sha256": "8b7fd96a2297e7a810c8732f02ff31ee2cee0c92b0ce74c380a0a4143c76f507"
     },
     {
-      "path": "editor/_framework/System.Linq.zzq86ac05y.wasm",
-      "bytes": 108313,
-      "sha256": "51d7d3921c1648cccaf0e1c2d02dd8e3d116f69ee4f1e6ffcbacf9237473f83f"
+      "path": "editor/_framework/System.Linq.ds0puhepbi.wasm",
+      "bytes": 111385,
+      "sha256": "3db2710bd6a5556b7e17bf133f9f7c1e42bb43ac0dc06390c8bec5ea539ab6de"
     },
     {
-      "path": "editor/_framework/System.Memory.t5lt1g63bz.wasm",
-      "bytes": 20761,
-      "sha256": "9fee0a504f225aaf97d35f35622a56a2dbfd4e481a1fbe5b668c384798d17f0c"
+      "path": "editor/_framework/System.Memory.9e6pra2si8.wasm",
+      "bytes": 19737,
+      "sha256": "a16fbfebee7387323c7591a62a6598f4f3d6d23a66929fd4cd9afaa12f16e6e1"
     },
     {
-      "path": "editor/_framework/System.Net.Http.n0jobwpzcy.wasm",
+      "path": "editor/_framework/System.Net.Http.lsu8lfztt7.wasm",
       "bytes": 155417,
-      "sha256": "4731af5a3713e4cc5ce58270070852eb93ebabd7a7ac574dd99528ec8db9040c"
+      "sha256": "e58e25f27d62c83f79d19808bc7bdd2596d7268b971751520dee6011bf7a0c73"
     },
     {
-      "path": "editor/_framework/System.Net.Primitives.tdo16811ki.wasm",
+      "path": "editor/_framework/System.Net.Primitives.4pt4lxevdg.wasm",
       "bytes": 29977,
-      "sha256": "b1672936363df4923409049454515bba952791a593b0637a73d4bbcc8fe87803"
+      "sha256": "5868a6f796e8645a69fe60d996b0566338b0e3f5d1bf25de080a71c64a2ecf99"
     },
     {
-      "path": "editor/_framework/System.Numerics.Vectors.3tx45krxee.wasm",
+      "path": "editor/_framework/System.Numerics.Vectors.p3p3qfbyor.wasm",
       "bytes": 4889,
-      "sha256": "d99674968c7f0ce9f2f3548875431f43d280b8c92c4a39173243849a15493543"
+      "sha256": "2b38956e180b36fea95f71f6426566eb83868fa79e7739dbe4966d01683f5cf8"
     },
     {
-      "path": "editor/_framework/System.ObjectModel.a4p8ke0kkz.wasm",
+      "path": "editor/_framework/System.ObjectModel.ttsrvi6olh.wasm",
       "bytes": 16665,
-      "sha256": "d64287290f2696a1ef5f28ccc5a2d34a30904bc1f1b203a2f7e735bd7a95902c"
+      "sha256": "b131f742c98609ea524a6600e23838054304d47a401c44df1fccfc4e6acb33b9"
     },
     {
-      "path": "editor/_framework/System.Private.CoreLib.gpuoumwcl5.wasm",
-      "bytes": 2424605,
-      "sha256": "74a7625ac434146063b6ae6ffa5ac4b45b757706ed1156a245ce483975f09516"
+      "path": "editor/_framework/System.Private.CoreLib.hxd53e0e54.wasm",
+      "bytes": 2427165,
+      "sha256": "3bcfdd227ec265a7ba68495ed510e872cb97aa73816d73020c029cbf5e2075eb"
     },
     {
-      "path": "editor/_framework/System.Private.Uri.2ft53xlmy0.wasm",
+      "path": "editor/_framework/System.Private.Uri.8cf40qkcl4.wasm",
       "bytes": 67353,
-      "sha256": "d20408d526f22880cda6f1159451426cf95d018ea3ce0910ffbbef8a4c96bcdb"
+      "sha256": "58f12a3f2e6649bbbaa6b8132c662d223bd4d07b01b6fea97a2cefb4791c2589"
     },
     {
-      "path": "editor/_framework/System.Private.Xml.Linq.llovr10jk8.wasm",
+      "path": "editor/_framework/System.Private.Xml.Linq.5upvh529ks.wasm",
       "bytes": 39705,
-      "sha256": "49ed870afe0d1df0057f884f0d0309d4d5a6ba9eafa2df7a04a5a0ba955fd7e6"
+      "sha256": "7326de0387ec07bedc15db1289ab6590c2882cdaa0b0d3f52ed955d2b3709312"
     },
     {
-      "path": "editor/_framework/System.Private.Xml.e42yk1fyjt.wasm",
+      "path": "editor/_framework/System.Private.Xml.b1yg028d0x.wasm",
       "bytes": 550681,
-      "sha256": "3ee770ab219e00465030c126a57329b4470c9c8fed471b9dbbd1dc327ddf5472"
+      "sha256": "4f18c732563276f323a3339ca1615a3eed883dc9e61deac8cf0e8d981557c56a"
     },
     {
-      "path": "editor/_framework/System.Reflection.Emit.ILGeneration.yg0n28vngf.wasm",
+      "path": "editor/_framework/System.Reflection.Emit.ILGeneration.9rvt6gnefa.wasm",
       "bytes": 4889,
-      "sha256": "22747fdd6f55ab9c30e9eb7e73d7c8b5eb160240a79ae939ae57b8c4ac2d77da"
+      "sha256": "fbc37dc5f463197d8d32999b4177949b85a033fb61556ffe2add15359797d731"
     },
     {
-      "path": "editor/_framework/System.Reflection.Emit.k6p9tuptjb.wasm",
+      "path": "editor/_framework/System.Reflection.Emit.ledqlrpcwq.wasm",
       "bytes": 5401,
-      "sha256": "44d3bdd3459a45e0b2ec0db969283377db6ebf930a6388bf1bd8bfab409115ea"
+      "sha256": "a328c8c9d20cb208abb36dfe208c88d62f1302cd7e5fe18ddd17438dfeaaf79e"
     },
     {
-      "path": "editor/_framework/System.Reflection.Primitives.sr39afldzp.wasm",
+      "path": "editor/_framework/System.Reflection.Primitives.iiex3vp0m5.wasm",
       "bytes": 4889,
-      "sha256": "58f1c246f1d965ad1d676d2289420d2dc2d3e352beccdaaa5f9206eb20bd28bc"
+      "sha256": "ba1611f550b793104944f2955a482dbbaac1b9bbcb92eacd446ae4b058e3d940"
     },
     {
-      "path": "editor/_framework/System.Runtime.CompilerServices.Unsafe.hivufs773i.wasm",
+      "path": "editor/_framework/System.Runtime.70mzlqgy0e.wasm",
+      "bytes": 18201,
+      "sha256": "d9488ab206470698eab4ff5dea58c915bb9fdadfbb88ba4ab35eca0fe83effc1"
+    },
+    {
+      "path": "editor/_framework/System.Runtime.CompilerServices.Unsafe.jd3kr9c969.wasm",
       "bytes": 4889,
-      "sha256": "098a988f9479cb7c29e37c093108406d37f711c9778827bed93092bc1e8b6254"
+      "sha256": "170d51ab681b54190db2df475653a6b60c861074309e5e2f48f3b16cebb9370a"
     },
     {
-      "path": "editor/_framework/System.Runtime.InteropServices.4dxi1nrm8j.wasm",
+      "path": "editor/_framework/System.Runtime.InteropServices.JavaScript.0gzb00csym.wasm",
+      "bytes": 49433,
+      "sha256": "d0b7797e8f0bd71ab4f1566eb15c66bfb6c27fa0f8d7b4ae46bc3fa47accbd74"
+    },
+    {
+      "path": "editor/_framework/System.Runtime.InteropServices.apz9qol9nh.wasm",
       "bytes": 4889,
-      "sha256": "98f99fffebce3843c4c052b913e7359ad916261a9ee578684a199767960d1071"
+      "sha256": "0299872075d72cac8dabeb85c3a3b899d3486b02a0607b2868569a4b4b660d6a"
     },
     {
-      "path": "editor/_framework/System.Runtime.InteropServices.JavaScript.ln0sbv5zfu.wasm",
-      "bytes": 48921,
-      "sha256": "af36c32388cf67c3b3a02d0003ec681c4311c3fcfdd6c298fbc6a816aa27375a"
-    },
-    {
-      "path": "editor/_framework/System.Runtime.Intrinsics.9fk8q1cnav.wasm",
+      "path": "editor/_framework/System.Runtime.Intrinsics.2z82qu8cb6.wasm",
       "bytes": 5401,
-      "sha256": "9b68f2762992dff49c676a26f1b2a73e22edb54b7f16c9f22437de5ccc1b9b35"
+      "sha256": "12549e8bc8d91bfea88bb7455b2131ba57d709a46f02ebbad59dc059274b2cd3"
     },
     {
-      "path": "editor/_framework/System.Runtime.Loader.ki0bukwqji.wasm",
+      "path": "editor/_framework/System.Runtime.Loader.b4jdy5xa5h.wasm",
       "bytes": 4889,
-      "sha256": "a4fa2214a0946ee49d002f734311e98b4fd22b7024c30e5942b74286e34aeb43"
+      "sha256": "f537c1ef37585650daafef8a4ff938a9d6df433e296f81a158ce9ae3577bee32"
     },
     {
-      "path": "editor/_framework/System.Runtime.Numerics.06pad1d47f.wasm",
+      "path": "editor/_framework/System.Runtime.Numerics.o22uzyus7f.wasm",
       "bytes": 128793,
-      "sha256": "18c1001aa77e1879caa3a71dc00721ea400f92efbfb57cebd760b1fda9105472"
+      "sha256": "00ef899b10e593c0a4cafcf57215f6e1a604f92872ca0e44383cddfa8b0e1338"
     },
     {
-      "path": "editor/_framework/System.Runtime.Serialization.Primitives.206hjfuts7.wasm",
+      "path": "editor/_framework/System.Runtime.Serialization.Primitives.785ezw9xkd.wasm",
       "bytes": 5401,
-      "sha256": "5e18945bc73822c4f9146d76797e366a125f3416a7a79d38c10f4b3062c74f84"
+      "sha256": "f764255021b4b9da4cab9fa6e6f84e6204ce4179c630af8f7d1b39fb7efdc2a3"
     },
     {
-      "path": "editor/_framework/System.Runtime.b4rfz7xtnl.wasm",
-      "bytes": 17689,
-      "sha256": "f5f95fc2c99986db99cb708266571cf96f6e8bbe92b419f835d35299237d5cc8"
-    },
-    {
-      "path": "editor/_framework/System.Security.Cryptography.Algorithms.27i1f2bwgf.wasm",
-      "bytes": 4889,
-      "sha256": "5e7970acf165f2d3346eb35325c42aacf05ab747e053226cd3d6bd7c67dda5f0"
-    },
-    {
-      "path": "editor/_framework/System.Security.Cryptography.Csp.6m7nioi5tf.wasm",
-      "bytes": 4889,
-      "sha256": "b267b326fbbc1d1bdfc461bcec07f532d773f295e59c55f667bb04e992a5c9dd"
-    },
-    {
-      "path": "editor/_framework/System.Security.Cryptography.Encoding.hbvm69b6fw.wasm",
-      "bytes": 4889,
-      "sha256": "0d0254c561bbadaa5a568b5b4b07ae08827f6d36f1220de98e7074bf36011e36"
-    },
-    {
-      "path": "editor/_framework/System.Security.Cryptography.Primitives.pygp45o2xf.wasm",
-      "bytes": 4889,
-      "sha256": "df25ffd3309aaa2da53d80d5c7402f6e8c8332418169aecbec0539116b841905"
-    },
-    {
-      "path": "editor/_framework/System.Security.Cryptography.X509Certificates.0cegfuej3q.wasm",
-      "bytes": 4889,
-      "sha256": "700cc88e7889acd3aa6d635917ab9a2410a72f0884ccb185b22a820039fad445"
-    },
-    {
-      "path": "editor/_framework/System.Security.Cryptography.jlmq6n0adc.wasm",
+      "path": "editor/_framework/System.Security.Cryptography.9daz27n4jy.wasm",
       "bytes": 65305,
-      "sha256": "e7f64c42cfeb0db62f6de45ee6389eaf0b063932228aca7031f14258042831ba"
+      "sha256": "c3b29adf0eaaee30adf982b7ccbcc1e2c8af4117b16b3cb67de0d05b4f020b70"
     },
     {
-      "path": "editor/_framework/System.Text.Encoding.Extensions.bun8gqptxl.wasm",
+      "path": "editor/_framework/System.Security.Cryptography.Algorithms.ir0qf7mm6x.wasm",
       "bytes": 4889,
-      "sha256": "b3b2cfb46eb8deae50eb37c793cb11be02078e059cd1f0586b2259badaa09a71"
+      "sha256": "5e511cdf7c0f74592e90c0691605e98d6764af3c47a4e5d13caa02f535117f37"
     },
     {
-      "path": "editor/_framework/System.Text.Encodings.Web.qavawtspew.wasm",
+      "path": "editor/_framework/System.Security.Cryptography.Csp.vy99td5ddu.wasm",
+      "bytes": 4889,
+      "sha256": "b7bb615615a712de438c2a6c153fe8fc717f8b191f0752cd996370dce25977e3"
+    },
+    {
+      "path": "editor/_framework/System.Security.Cryptography.Encoding.r66hmok0jp.wasm",
+      "bytes": 4889,
+      "sha256": "6d506cae23c0d6aa954f856ef0af2135e24a7bfa8b591fa3579f335ef7d8ed52"
+    },
+    {
+      "path": "editor/_framework/System.Security.Cryptography.Primitives.pfhohh6odw.wasm",
+      "bytes": 4889,
+      "sha256": "bb9cb8ad85ae9cd7e33f7549e62607104933e4235cbe6efdc66b9cad6d81b482"
+    },
+    {
+      "path": "editor/_framework/System.Security.Cryptography.X509Certificates.xtri89tcc4.wasm",
+      "bytes": 4889,
+      "sha256": "9b06ca06a6fa0f7994b17c574ecd5805306d24aa9b0930513e9898ff1921a93d"
+    },
+    {
+      "path": "editor/_framework/System.Text.Encoding.Extensions.hfs6vjb0sm.wasm",
+      "bytes": 4889,
+      "sha256": "93cfbca429aad006fb33eef3680aa87b29ee862c0232fbc9e7c2f8ce058ce6f6"
+    },
+    {
+      "path": "editor/_framework/System.Text.Encodings.Web.xbfold1wsm.wasm",
       "bytes": 29465,
-      "sha256": "f27048d5d74dae235948f860c7c78da77d9763335dc0bb76949afea6fbc82fff"
+      "sha256": "63036fa419def40d95ebe4179d3c515538c79442673e2da6e92398354723f039"
     },
     {
-      "path": "editor/_framework/System.Text.Json.zuu1pyifjv.wasm",
+      "path": "editor/_framework/System.Text.Json.lk3wm0xsea.wasm",
       "bytes": 470809,
-      "sha256": "7bb3cf004049a6690c150928fd9f3c63dd04133c1ead8e6178465564365ba93e"
+      "sha256": "15c000a3374293831aa0c85197429e120ba7b02de63d8818e06af265afcc21de"
     },
     {
-      "path": "editor/_framework/System.Text.RegularExpressions.dtzda3ca4x.wasm",
+      "path": "editor/_framework/System.Text.RegularExpressions.p04cujfqnb.wasm",
       "bytes": 261913,
-      "sha256": "6f939ac41a2f0294aef0b078c62346e99fe13a010dfbd87ed1a71b9e1872c841"
+      "sha256": "59197bed29d23bc00c07a6bc0acb98bc7ae520474e4561feee93215e1de478db"
     },
     {
-      "path": "editor/_framework/System.Threading.3uznrbkwwg.wasm",
-      "bytes": 5401,
-      "sha256": "d5a360304cf32e64c09cbdb50d09d21ab4960e3e4c7839258ba32a1d2ddbd390"
-    },
-    {
-      "path": "editor/_framework/System.Threading.Channels.caeag535ul.wasm",
+      "path": "editor/_framework/System.Threading.Channels.dmja9ozdbe.wasm",
       "bytes": 35097,
-      "sha256": "d41afd37db993e887296c9f453a5da553142d0e3cd72da6246c7c96190dede4b"
+      "sha256": "2b0507684578e4258c59f567fde1d1f7f9db39f4229b770bb44530eb1373c10e"
     },
     {
-      "path": "editor/_framework/System.Threading.Thread.f6mzch48yu.wasm",
+      "path": "editor/_framework/System.Threading.Thread.fecg9c8sad.wasm",
       "bytes": 4889,
-      "sha256": "f9f415c0ff221ba487cbea7be742ba7dfe5ece622c548487dad2cd80180cbef1"
+      "sha256": "c77b972d8c7cbd5767f50ba9fa889562355597f5a469d700c4164eb268f357f1"
     },
     {
-      "path": "editor/_framework/System.Threading.ThreadPool.zqlbtvnmqz.wasm",
+      "path": "editor/_framework/System.Threading.ThreadPool.gh3o00ji2w.wasm",
       "bytes": 4889,
-      "sha256": "db4b43968332745d7928a6b2493e725a61db58d9d90f18209817c9d4cbf075f4"
+      "sha256": "a4d7012a9fce4c323feb4a5fef02d568e02c730911f3ca476417ac01391570d4"
     },
     {
-      "path": "editor/_framework/System.Xml.Linq.6jrwceho2h.wasm",
+      "path": "editor/_framework/System.Threading.tf3xb7xfvb.wasm",
+      "bytes": 5401,
+      "sha256": "a9c6dde87e63b66f23424c4f7509f76d006442e8091d0af31ca2c471d2e9dd28"
+    },
+    {
+      "path": "editor/_framework/System.Xml.Linq.534ec4df8d.wasm",
       "bytes": 4377,
-      "sha256": "62e7bb6b78fc2f4037d34748f8549b13d6968f3cf40bb9f59f77187f049bfdab"
+      "sha256": "cf47f239c3fc47c68ca301de004f6dc5358525381f82a0643da69ff5a50d58a8"
     },
     {
-      "path": "editor/_framework/System.Xml.XDocument.hwsgki2usb.wasm",
+      "path": "editor/_framework/System.Xml.XDocument.724kua7vol.wasm",
       "bytes": 4889,
-      "sha256": "51b23d2d6c9b0e007471518b206f595585974ab0ac67961322b33c9af0e50582"
-    },
-    {
-      "path": "editor/_framework/System.n1lgwvdeih.wasm",
-      "bytes": 4889,
-      "sha256": "75e5740d44db6340e50537d09dc6c8fd283e11bedd38dda75dbca894a7b2bd33"
+      "sha256": "8fc7f82670720c0a043cdbf82de8614de834261ff0ee454a12d1ee452f4b8359"
     },
     {
       "path": "editor/_framework/ZstdSharp.l1uhy87jnj.wasm",
@@ -520,28 +520,28 @@
     },
     {
       "path": "editor/_framework/dotnet.js",
-      "bytes": 65805,
-      "sha256": "c19d1fa2c7330bcb3aa1ce11c68068827ef3e6e1d82579c5c5401bdb33f092e5"
+      "bytes": 66326,
+      "sha256": "de074d9d56fd450a46f91a8952937d4643bf1958712e690575a4cf1ed4cb6b39"
     },
     {
-      "path": "editor/_framework/dotnet.native.d3v7l3nct8.js",
+      "path": "editor/_framework/dotnet.native.63vk53km6x.js",
       "bytes": 310947,
-      "sha256": "d7d53daeb0da61bbba76e2ab063f3f74f425bb5738424cd3443d2a605e706e86"
+      "sha256": "62abbfe73ef67ea3359e9759df16fbaeb77f49405efd1bee447cf7969a54d431"
     },
     {
-      "path": "editor/_framework/dotnet.native.gz2tsisbaa.wasm",
-      "bytes": 8395879,
-      "sha256": "a4a719a72871850a903ef3148a953db83bdd9757e3a9d89bf4357e77e2e77989"
+      "path": "editor/_framework/dotnet.native.ykc6zyzs5f.wasm",
+      "bytes": 8396739,
+      "sha256": "3280ceb95b073ccc6ff29831fa3902d99050a0789a700924b28c7e262b8eaf51"
     },
     {
-      "path": "editor/_framework/dotnet.runtime.uyfhwbfd13.js",
-      "bytes": 197545,
-      "sha256": "16c75d28b03d90075f54a23495915a828d2badcfe035ed32ad5b4fefe0ffa8dd"
+      "path": "editor/_framework/dotnet.runtime.er77secmon.js",
+      "bytes": 198081,
+      "sha256": "f60876941bd7d863bcd187098e2aa592f4ea7fb81e48bb29201742ddde37768d"
     },
     {
-      "path": "editor/_framework/netstandard.opk2r7kdsg.wasm",
+      "path": "editor/_framework/netstandard.ovskpgb1bf.wasm",
       "bytes": 5913,
-      "sha256": "5cccf2667660f9db3180a23d9900ecc78dc750259003fca603b53271392ad614"
+      "sha256": "34b8e4721f83d82755a36215c61ac027c4448c9ed375954ab9d7c14e5e17f99d"
     },
     {
       "path": "editor/css/editor-canvas.css",
