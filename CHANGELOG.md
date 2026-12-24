@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.7
+
+- Reduce repeated geometry and obstacle checks when routing connections. The updated drawing engine also reuses text measurements when sizing labels.
+
 ## 0.3.5
 
 - Store pasted and imported drawing images as WebP.
