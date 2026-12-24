@@ -316,6 +316,8 @@ if (shapes.length) {
 
 Each appearance value occupies one leaf: assign either a theme token or an explicit value to that same path. Read native role tokens from `item.resolved.themeValues`: `colors`, `fontSizes`, `lineWidths` and `corners` contain the available roles, and `scale` is `1000`. For example, `fontSizes.Body` restores the body font size, and `lineWidths.Normal` selects the normal theme stroke. An explicit 16-unit font size is `16000`; an explicit opaque red color is the decimal string `"4294901760"`. Null does not reset these scalar leaves.
 
+Groups use the same `data.paintStyle.fillColor` and `data.paintStyle.color` tokens as nodes. The title band follows the fill. The title text follows the border with a contrast adjustment against the band. Editing either color leaves the stored title data unchanged.
+
 ### Use model operations and dictionaries
 
 ```javascript
@@ -333,7 +335,7 @@ if (group?.schema.operations.some(operation => operation.name === 'resetTitleSty
 }
 ```
 
-Existing model operations include group `setThemeColorRole(roleOrNull)`, `setHeaderVisible(booleanOrNull)`, `resetStyle(property)` and `resetTitleStyle(property)`; connector `setRoutingMode(mode)`, `setEndpointBoundary(start, boundaryId)` and `disconnectStart()`/`disconnectEnd()`; and supported item `toggleCornerRadius()`/`setTranslation(position)`. Pass all declared arguments, including explicit nulls. Group style reset values are `All`, `Border`, `Body`, `Line`, `Corners`, `Opacity` and `Header`. Title reset values are `All`, `Color`, `Size`, `Weight`, `Slant` and `Alignment`.
+Groups support `resetStyle(property)` and `resetTitleStyle(property)`. Connectors support `setRoutingMode(mode)`, `setEndpointBoundary(start, boundaryId)`, `disconnectStart()` and `disconnectEnd()`. Some items also support `toggleCornerRadius()` and `setTranslation(position)`. Pass all declared arguments, including explicit nulls. Group style reset values are `All`, `Border`, `Body`, `Line`, `Corners` and `Opacity`. Title reset values are `All`, `Color`, `Size`, `Weight`, `Slant` and `Alignment`.
 
 Endpoint styles use integers `0` none, `1` simple arrow, `2` filled arrow, `3` open arrow, `4` circle and `5` diamond. Endpoint boundary operations retain the current owner and accept IDs advertised in that endpoint's `boundaryIds`; they are not a general connect-to-any-object API.
 
@@ -341,7 +343,7 @@ Endpoint styles use integers `0` none, `1` simple arrow, `2` filled arrow, `3` o
 
 `EditorSelectionSnapshot` contains `revision`, `token`, `items` and nullable `anchor`. A token contains opaque `session` and numeric `version`; reselection can invalidate it even when the IDs are unchanged. Keep the token associated with the control shown to the user.
 
-Each selected item exposes its generated `model`, small `resolved` presentation values, `id`, `kind`, `bindingItemId`, `textId`, `screenBounds`, capabilities and optional `text`/`boundText`/`startAttachment`/`endAttachment`. Kinds are `Shape`, `Line`, `Group`, `IndependentText` and `BoundText`. Capabilities report `stroke`, `fill`, `cornerRadius`, `editText`, `text`, `verticalTextAlignment`, `line`, `connectorRouting`, `group` and `groupTitle`. `resolved` contains the effective corner radius, effective font style for text (with `size` in drawing units), native `themeValues` tokens and group theme/header values where applicable. Mixed-value aggregation belongs to the UI; the public scene API has no property-specific aggregate DTO.
+Each selected item exposes its generated `model`, small `resolved` presentation values, `id`, `kind`, `bindingItemId`, `textId`, `screenBounds`, capabilities and optional `text`/`boundText`/`startAttachment`/`endAttachment`. Kinds are `Shape`, `Line`, `Group`, `IndependentText` and `BoundText`. Capabilities report `stroke`, `fill`, `cornerRadius`, `editText`, `text`, `verticalTextAlignment`, `line`, `connectorRouting`, `group` and `groupTitle`. `resolved` contains the effective corner radius, effective font style for text (with `size` in drawing units), and native `themeValues` tokens. The UI aggregates mixed values for each property across the selection.
 
 `resolved.nodeImage` is a boolean for eligible image owners and is absent on older runtimes. Pass the displayed selection's token and revision, the selected node ID, and encoded file bytes (`Uint8Array`) to `setNodeImage`. Pass `null` to remove its image. Native code rejects stale selections and revisions. The command keeps the node ID, geometry and caption.
 
